@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医院预约挂号系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <span class="icon">🏥</span>
+            <h1>医院挂号系统</h1>
+        </div>
+        <div class="user-info">
+            <span>👤 张三 (ID: 1)</span>
+        </div>
+    </div>
+</header>
+
+<nav class="nav-tabs">
+    <div class="container">
+        <button class="nav-tab active" data-page="search" onclick="showSearch()">🔍 预约挂号</button>
+        <button class="nav-tab" data-page="records" onclick="showRecords()">📜 我的挂号</button>
+    </div>
+</nav>
+
+<main class="main container">
+
+    <!-- 页面1：预约挂号 -->
+    <div id="pageSearch" class="page-content">
+        <section class="search-section">
+            <div class="search-card">
+                <h2>📋 预约挂号</h2>
+                <div class="search-form">
+                    <div class="form-group">
+                        <label>选择科室</label>
+                        <select id="departmentSelect">
+                            <option value="">加载中...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>选择医生</label>
+                        <select id="doctorSelect">
+                            <option value="">请先选择科室</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>就诊日期</label>
+                        <input type="date" id="datePicker">
+                    </div>
+                    <button class="btn btn-primary" onclick="searchDoctors()">🔍 查询号源</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-section" id="resultSection" style="display: none;">
+            <div class="result-card">
+                <div class="result-header">
+                    <h3 id="doctorInfo">医生信息</h3>
+                    <span class="badge" id="dateInfo">日期信息</span>
+                </div>
+                <p style="color:#888;font-size:13px;margin-bottom:10px;">💡 点击号源选中，然后点击"确认挂号"</p>
+                <div class="number-grid" id="numberGrid"></div>
+                <div class="result-actions">
+                    <button class="btn btn-success" onclick="confirmRegister()">✅ 确认挂号</button>
+                    <button class="btn btn-danger" onclick="document.getElementById('resultSection').style.display='none'">✖ 关闭</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页面2：支付 -->
+    <div id="pagePayment" class="page-content" style="display:none;">
+        <div class="payment-card">
+            <div class="payment-header">
+                <span class="payment-icon">💳</span>
+                <h2>订单支付</h2>
+            </div>
+            <div class="payment-info">
+                <div class="payment-row">
+                    <span>订单号</span>
+                    <span id="paymentOrderNo">-</span>
+                </div>
+                <div class="payment-row">
+                    <span>金额</span>
+                    <span id="paymentAmount" style="font-size:24px;font-weight:700;color:#667eea;">-</span>
+                </div>
+                <div class="payment-row">
+                    <span>支付状态</span>
+                    <span id="paymentStatus" class="badge pending">待支付</span>
+                </div>
+                <div class="payment-row">
+                    <span>过期时间</span>
+                    <span id="paymentExpire">-</span>
+                </div>
+            </div>
+            <div class="payment-actions">
+                <button class="btn btn-success" onclick="doPay()" style="flex:1;padding:14px;font-size:18px;">
+                    💰 立即支付
+                </button>
+                <button class="btn btn-danger" onclick="showSearch()" style="flex:0.5;">取消</button>
+            </div>
+            <p style="text-align:center;color:#999;font-size:13px;margin-top:16px;">
+                ⏰ 请在15分钟内完成支付，否则订单将自动取消
+            </p>
+        </div>
+    </div>
+
+    <!-- 页面3：挂号记录 -->
+    <div id="pageRecords" class="page-content" style="display:none;">
+        <div class="record-card">
+            <div class="record-header">
+                <h3>📜 我的挂号记录</h3>
+                <button class="btn btn-primary" onclick="loadRecords()">🔄 刷新</button>
+            </div>
+            <div id="recordList">
+                <p style="color:#999;text-align:center;padding:20px;">加载中...</p>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 医院预约挂号系统 | 技术栈: Spring Boot + MyBatis-Plus + Redis</p>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
