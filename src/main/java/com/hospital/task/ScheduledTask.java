@@ -15,12 +15,12 @@ public class ScheduledTask {
     @Autowired
     private RegisterService registerService;
 
-    @Scheduled(cron = "0 */1 * * * ?")
-    public void autoCancelExpiredRegister() {
-        try {
-            registerService.autoCancelExpiredRegister();
-        } catch (Exception e) {
-            log.error("自动取消超时挂号任务异常", e);
-        }
-    }
+    // @Scheduled(cron = "0 */1 * * * ?")
+    // public void autoCancelExpiredRegister() {
+    //     try {
+    //         registerService.autoCancelExpiredRegister();
+    //     } catch (Exception e) {
+    //         log.error("自动取消超时挂号任务异常", e);
+    //     }
+    // }
 }

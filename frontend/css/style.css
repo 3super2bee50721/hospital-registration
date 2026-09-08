@@ -579,3 +579,8 @@ body {
     background: #fed7d7;
     color: #9b2c2c;
 }
+
+/* 滑动验证码样式 */
+#captchaModal.show {
+    display: flex !important;
+}

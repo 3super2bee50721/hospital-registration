@@ -9,9 +9,7 @@ import java.util.List;
 
 public interface RegisterService {
 
-    /**
-     * 获取医生某天的可用号源（返回对象列表，包含detailId、时段等信息）
-     */
+    // 返回对象列表，包含 detailId
     List<AvailableNumberDTO> getAvailableNumbers(Long doctorId, String date);
 
     RegisterResponse lockNumber(RegisterRequest request);
@@ -25,6 +23,4 @@ public interface RegisterService {
     List<ScheduleDetail> getRecordsByUserId(Long userId);
 
     ScheduleDetail getDetailById(Long detailId);
-
-    boolean pay(Long detailId, Long userId);
 }
